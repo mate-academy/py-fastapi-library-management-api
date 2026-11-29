@@ -1,0 +1,4 @@
+fastapi[standard]
+sqlalchemy>=2.0
+pydantic>=2.0
+uvicorn
