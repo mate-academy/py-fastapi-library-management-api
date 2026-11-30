@@ -21,9 +21,9 @@ class AuthorUpdate(BaseModel):
 
 class Author(AuthorBase):
     id: int
+    books: list['Book'] = []
 
-    class Config:
-        model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)
 
 
 class BookBase(BaseModel):
@@ -46,5 +46,4 @@ class Book(BookBase):
     id: int
     author_id: int
 
-    class Config:
-        model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)

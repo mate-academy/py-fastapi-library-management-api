@@ -6,7 +6,6 @@ import schemas
 import models
 from database import SessionLocal, engine
 
-
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
@@ -67,7 +66,12 @@ def read_books(
         db: Session = Depends(get_db)
 ):
     if author_id is not None:
-        books = crud.get_book_by_author(db, author_id=author_id)
+        books = crud.get_book_by_author(
+            db,
+            author_id=author_id,
+            skip=skip,
+            limit=limit
+        )
     else:
         books = crud.get_book_list(db, skip=skip, limit=limit)
     return books
