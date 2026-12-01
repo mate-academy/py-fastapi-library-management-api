@@ -1,12 +1,11 @@
 from datetime import date
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 
 
 class BookBase(BaseModel):
     title: str
-    summary: Optional[str] = None
+    summary: str
     publication_date: date
 
 
@@ -23,7 +22,7 @@ class Book(BookBase):
 
 class AuthorBase(BaseModel):
     name: str
-    bio: Optional[str] = None
+    bio: str
 
 
 class AuthorCreate(AuthorBase):
