@@ -33,3 +33,31 @@ def create_author(
     db.commit()
     db.refresh(db_author)
     return db_author
+
+
+def get_book_list(
+        db: Session,
+        author_id: int | None = None,
+        skip: int = 0,
+        limit: int = 100
+) -> Sequence[models.Book]:
+    stmt = select(models.Book)
+
+    if author_id is not None:
+        stmt = stmt.where(models.Book.author_id == author_id)
+
+    stmt = stmt.order_by(models.Book.id).offset(skip).limit(limit)
+
+    return db.scalars(stmt).all()
+
+
+def create_book(
+        db: Session,
+        book: schemas.BookCreate,
+        author_id: int
+) -> models.Book:
+    db_book = models.Book(**book.model_dump(), author_id=author_id)
+    db.add(db_book)
+    db.commit()
+    db.refresh(db_book)
+    return db_book
