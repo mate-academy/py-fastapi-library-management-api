@@ -24,6 +24,11 @@ def get_author_by_id(db: Session, author_id: int) -> models.Author | None:
     return db.get(models.Author, author_id)
 
 
+def get_author_by_name(db: Session, name: str) -> models.Author | None:
+    stmt = (select(models.Author).where(models.Author.name == name))
+    return db.scalar(stmt)
+
+
 def create_author(
     db: Session,
     author: schemas.AuthorCreate,
