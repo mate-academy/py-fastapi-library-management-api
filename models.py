@@ -9,7 +9,7 @@ class Author(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(64), unique=True)
-    bio: Mapped[str | None] = mapped_column(Text)
+    bio: Mapped[str] = mapped_column(Text)
 
     books: Mapped[list["Book"]] = relationship(back_populates="author")
 
