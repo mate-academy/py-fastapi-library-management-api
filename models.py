@@ -19,7 +19,7 @@ class Book(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(64))
-    summary: Mapped[str | None] = mapped_column(Text)
+    summary: Mapped[str] = mapped_column(Text)
     publication_date: Mapped[date] = mapped_column(Date)
     author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"))
 
