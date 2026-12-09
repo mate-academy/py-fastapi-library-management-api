@@ -19,7 +19,7 @@ class Author(AuthorBase):
 
 class BookBase(BaseModel):
     title: str
-    summary: str | None = None
+    summary: str
     publication_date: date
 
 
