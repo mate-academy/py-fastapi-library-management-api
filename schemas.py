@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict
 
 class AuthorBase(BaseModel):
     name: str
-    bio: str | None = None
+    bio: str
 
 
 class AuthorCreate(AuthorBase):
