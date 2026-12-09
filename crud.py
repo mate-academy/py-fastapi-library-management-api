@@ -41,10 +41,10 @@ def create_author(
 
 
 def get_book_list(
-        db: Session,
-        author_id: int | None = None,
-        skip: int = 0,
-        limit: int = 100
+    db: Session,
+    author_id: int | None = None,
+    skip: int = 0,
+    limit: int = 100
 ) -> Sequence[models.Book]:
     stmt = select(models.Book)
 
@@ -57,9 +57,9 @@ def get_book_list(
 
 
 def create_book(
-        db: Session,
-        book: schemas.BookCreate,
-        author_id: int
+    db: Session,
+    book: schemas.BookCreate,
+    author_id: int
 ) -> models.Book:
     db_book = models.Book(**book.model_dump(), author_id=author_id)
     db.add(db_book)
