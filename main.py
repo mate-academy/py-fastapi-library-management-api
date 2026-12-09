@@ -72,3 +72,22 @@ def get_books(
         skip=skip,
         limit=limit,
     )
+
+
+@app.post(
+    "/books/",
+    response_model=schemas.Book,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_book(
+    book: schemas.BookCreate,
+    author_id: int,
+    db: Session = Depends(get_db)
+):
+    db_author = crud.get_author_by_id(db, author_id)
+
+    if db_author is None:
+        raise HTTPException(status_code=404, detail="Author not found")
+
+    return crud.create_book(db=db, book=book, author_id=author_id)
+
