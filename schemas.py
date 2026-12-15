@@ -6,8 +6,8 @@ from pydantic import BaseModel, ConfigDict, Field
 # ---------- Book ----------
 class BookBase(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
-    summary: str | None = None
-    publication_date: date | None = None
+    summary: str
+    publication_date: date
 
 
 class BookCreate(BookBase):
@@ -24,7 +24,7 @@ class Book(BookBase):
 # ---------- Author ----------
 class AuthorBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    bio: str | None = None
+    bio: str
 
 
 class AuthorCreate(AuthorBase):
