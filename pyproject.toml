@@ -1,0 +1,18 @@
+[project]
+name = "py-fastapi-library-management-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mykyta Nalchadzhy", email = "mykyta.nalchadzhy@giftcardsgroup.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "sqlalchemy>=2.1.10",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
