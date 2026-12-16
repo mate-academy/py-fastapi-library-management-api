@@ -887,8 +887,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", extras = ["standard"], specifier = ">=0.168.1" },
-    { name = "sqlalchemy", specifier = ">=2.1.10" },
+    { name = "fastapi", extras = ["standard"] },
+    { name = "sqlalchemy" },
 ]
 
 [package.metadata.requires-dev]

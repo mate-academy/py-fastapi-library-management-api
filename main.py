@@ -18,8 +18,8 @@ async def get_book(book_id: int, db: Session = Depends(get_db)):
     return db_book
 
 @app.get("/books", response_model=list[schemas.BookResponse])
-async def get_books(db: Session = Depends(get_db), skip: int = 0, limit: int = 100):
-    return crud.get_books(db, skip, limit)
+async def get_books(db: Session = Depends(get_db), author_id: int | None = None, skip: int = 0, limit: int = 100):
+    return crud.get_books(db, author_id, skip, limit)
 
 @app.post("/books", response_model=schemas.BookResponse, status_code=status.HTTP_201_CREATED)
 async def create_book(book: BookCreate, db: Session = Depends(get_db)):

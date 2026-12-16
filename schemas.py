@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -6,8 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class BookBase(BaseModel):
     title: str = Field(..., max_length=100)
     summary: str | None = Field(..., max_length=200)
-    summary: str
-    publication_date: datetime | None = None
+    publication_date: date | None = None
 
 class BookCreate(BookBase):
     author_id: int = Field(..., gt=0)
@@ -17,16 +16,16 @@ class BookSummary(BookBase):
     id: int
     title: str
     summary: str
-    publication_date: datetime | None = None
-
-class AuthorResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    books: list[BookSummary] = []
+    publication_date: date| None = None
 
 class AuthorBase(BaseModel):
     name : str = Field(..., max_length=100)
     bio : str | None = Field(default=None, max_length=100)
+
+class AuthorResponse(AuthorBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    books: list[BookSummary] = []
 
 class AuthorCreate(AuthorBase):
     pass

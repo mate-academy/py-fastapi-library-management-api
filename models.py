@@ -1,4 +1,4 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy import Column, Date, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -16,6 +16,6 @@ class Book(Base):
     id = Column(Integer, primary_key=True)
     title = Column(String)
     summary = Column(String)
-    publication_date = Column(DateTime)
+    publication_date = Column(Date)
     author = relationship("Author", back_populates="books")
     author_id = Column(Integer, ForeignKey('authors.id'))

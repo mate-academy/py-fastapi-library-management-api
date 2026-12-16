@@ -20,8 +20,11 @@ def create_author(db: Session, author: schemas.AuthorCreate):
 def get_book(db: Session, book_id: int):
     return db.query(models.Book).filter(models.Book.id == book_id).first()
 
-def get_books(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.Book).offset(skip).limit(limit).all()
+def get_books(db: Session, author_id: int | None = None, skip: int = 0, limit: int = 100):
+    query = db.query(models.Book)
+    if author_id:
+        return query.filter(models.Author.id == author_id)
+    return query.offset(skip).limit(limit).all()
 
 def create_book(db: Session, book: schemas.BookCreate):
     author = get_author(db=db, author_id=book.author_id)
