@@ -175,9 +175,9 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", specifier = ">=0.168.5" },
-    { name = "sqlalchemy", specifier = ">=2.1.10" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.58.0" },
+    { name = "fastapi", specifier = ">=0.115.12" },
+    { name = "sqlalchemy", specifier = ">=2.0.40" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.34.2" },
 ]
 
 [[package]]
