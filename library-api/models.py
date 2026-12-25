@@ -9,7 +9,7 @@ class Author(Base):
 
     id = Column(Integer, primary_key=True, index=True)  # noqa: VNE003
     name = Column(String, unique=True, index=True, nullable=False)
-    bio = Column(String, nullable=True)
+    bio = Column(String, nullable=False)
 
     books = relationship(
         'Book',
@@ -23,8 +23,8 @@ class Book(Base):
 
     id = Column(Integer, primary_key=True, index=True)  # noqa: VNE003
     title = Column(String, index=True, nullable=False)
-    summary = Column(String, nullable=True)
-    publication_date = Column(Date, nullable=True)
+    summary = Column(String, nullable=False)
+    publication_date = Column(Date, nullable=False)
     author_id = Column(
         Integer,
         ForeignKey('authors.id'),
